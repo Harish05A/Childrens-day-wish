@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Children’s Day 🎉</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(to top right, #ffcc70, #ff8177, #84fab0, #8fd3f4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: "Comic Sans MS", cursive;
+      position: relative;
+    }
+    h1 {
+      font-size: 4rem;
+      text-align: center;
+      color: #fff;
+      text-shadow: 2px 2px 20px #ff4081;
+      animation: floatText 3s ease-in-out infinite;
+    }
+    h2 {
+      color: #fff;
+      font-size: 2rem;
+      text-shadow: 1px 1px 10px #673ab7;
+      margin-top: 10px;
+      animation: fadeIn 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatText {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      width: 50px;
+      height: 70px;
+      border-radius: 50%;
+      bottom: -100px;
+      opacity: 0.8;
+      animation: rise 10s linear infinite;
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 40px;
+      background: #fff;
+      top: 70px;
+      left: 24px;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-120vh) rotate(360deg); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      animation: fall 5s linear infinite;
+      opacity: 0.9;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(720deg); }
+    }
+
+    /* Button */
+    button {
+      background: #ff4081;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border-radius: 25px;
+      color: white;
+      margin-top: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>🎈 Happy Children’s Day! 🎈</h1>
+  <h2>Let your dreams fly as high as these balloons!</h2>
+  <button onclick="toggleMusic()">🎵 Toggle Music</button>
+
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/04/06/audio_8706fdf6f8.mp3?filename=happy-kids-143684.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    const colors = ["#ff4081", "#3f51b5", "#4caf50", "#ffeb3b", "#ff9800", "#00bcd4"];
+
+    // Create balloons
+    for (let i = 0; i < 15; i++) {
+      const b = document.createElement("div");
+      b.classList.add("balloon");
+      b.style.background = colors[Math.floor(Math.random() * colors.length)];
+      b.style.left = Math.random() * 100 + "vw";
+      b.style.animationDuration = 6 + Math.random() * 5 + "s";
+      b.style.width = 40 + Math.random() * 30 + "px";
+      b.style.height = 60 + Math.random() * 30 + "px";
+      document.body.appendChild(b);
+    }
+
+    // Create confetti
+    for (let i = 0; i < 100; i++) {
+      const c = document.createElement("div");
+      c.classList.add("confetti");
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.animationDuration = 2 + Math.random() * 3 + "s";
+      c.style.width = 5 + Math.random() * 10 + "px";
+      c.style.height = 5 + Math.random() * 10 + "px";
+      document.body.appendChild(c);
+    }
+
+    // Music toggle
+    const music = document.getElementById("bgMusic");
+    function toggleMusic() {
+      if (music.paused) music.play();
+      else music.pause();
+    }
+  </script>
+</body>
+</html>
